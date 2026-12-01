@@ -370,6 +370,15 @@ LX_INTERRUPT_SAVE_AREA
 
             case LX_NAND_PAGE_TYPE_BLOCK_LINK:
 
+                /* Check if metadata block list is full.  */
+                if (nand_flash -> lx_nand_flash_metadata_block_count >= LX_NAND_FLASH_MAX_METADATA_BLOCKS)
+                {
+
+                    /* Invalid metadata chain, return an error.  */
+                    status = LX_ERROR;
+                    break;
+                }
+
                 /* Found next blocks. Update next block numbers.  */
                 nand_flash -> lx_nand_flash_metadata_block_number_next = LX_UTILITY_LONG_GET(&page_buffer_ptr[LX_NAND_BLOCK_LINK_MAIN_METADATA_OFFSET]);
                 nand_flash -> lx_nand_flash_backup_metadata_block_number_next = LX_UTILITY_LONG_GET(&page_buffer_ptr[LX_NAND_BLOCK_LINK_BACKUP_METADATA_OFFSET]);
@@ -679,4 +688,3 @@ LX_INTERRUPT_SAVE_AREA
     /* Return a successful completion.  */
     return(LX_SUCCESS);
 }
-

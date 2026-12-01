@@ -106,7 +106,7 @@ UINT stm32_lx_w25n01gvxx_nand_flash_polling_driver_initialize(LX_NAND_FLASH *nan
 static UINT stm32_lx_nand_flash_driver_pages_read(LX_NAND_FLASH *nand_flash, ULONG block, ULONG page,
                                                   UCHAR* main_buffer, UCHAR* spare_buffer, ULONG pages)
 {
-  UINT status;
+  UINT status = LX_SUCCESS;
   w25n01gvxx_obj_t *p_w25n01gvxx_obj;
 
   /* initialize the LX_NAND_FLASH object with relevant data */
@@ -165,7 +165,7 @@ static UINT stm32_lx_nand_flash_driver_pages_read(LX_NAND_FLASH *nand_flash, ULO
 static UINT stm32_lx_nand_flash_driver_pages_write(LX_NAND_FLASH *nand_flash, ULONG block, ULONG page,
                                                    UCHAR* main_buffer, UCHAR* spare_buffer, ULONG pages)
 {
-  UINT status;
+  UINT status = LX_SUCCESS;
   w25n01gvxx_obj_t *p_w25n01gvxx_obj;
 
   /* initialize the LX_NAND_FLASH object with relevant data */
@@ -220,7 +220,7 @@ static UINT stm32_lx_nand_flash_driver_pages_copy(LX_NAND_FLASH *nand_flash, ULO
                                                   ULONG destination_block, ULONG destination_page, ULONG pages,
                                                   UCHAR *data_buffer)
 {
-  UINT status;
+  UINT status = LX_SUCCESS;
   w25n01gvxx_obj_t *p_w25n01gvxx_obj;
 
   /* initialize the LX_NAND_FLASH object with relevant data */
@@ -266,7 +266,7 @@ static UINT stm32_lx_nand_flash_driver_pages_copy(LX_NAND_FLASH *nand_flash, ULO
 static UINT stm32_lx_nand_flash_driver_block_status_get(LX_NAND_FLASH *nand_flash, ULONG block,
                                                         UCHAR *bad_block_flag)
 {
-  UINT status;
+  UINT status = LX_SUCCESS;
   w25n01gvxx_obj_t *p_w25n01gvxx_obj;
   UCHAR  spare_buffer[W25N01GVXX_PAGE_SPARE_SIZE] = {0};
 
@@ -314,7 +314,7 @@ static UINT stm32_lx_nand_flash_driver_block_status_get(LX_NAND_FLASH *nand_flas
 static UINT stm32_lx_nand_flash_driver_block_status_set(LX_NAND_FLASH *nand_flash, ULONG block,
                                                         UCHAR bad_block_flag)
 {
-  UINT status;
+  UINT status = LX_SUCCESS;
   w25n01gvxx_obj_t *p_w25n01gvxx_obj;
   UCHAR  spare_buffer[W25N01GVXX_PAGE_SPARE_SIZE/4] = {0};
 

@@ -7,6 +7,14 @@
       <stm32:pack type="MW" friendlyName="levelx" shortDesc="levelx middleware">
         <relocation-info parent="middleware" layer="" element=""/>
         <compatibility>
+          <release version="2.3.0">
+            <applicable-schema schemaType="sw-configuration" schemaVersion="3.8.0"/>
+            <applicable-api-group apiType="codegen-getters">
+              <applicable-api apiType="EnvVarAPI" apiVersion="1.0.0"/>
+              <applicable-api apiType="SWConfigurationAPI" apiVersion="1.11.0"/>
+              <applicable-api apiType="SWProjectAPI" apiVersion="1.0.0"/>
+            </applicable-api-group>
+          </release>
           <release version="2.2.0">
             <applicable-schema schemaType="sw-configuration" schemaVersion="3.8.0"/>
             <applicable-api-group apiType="codegen-getters">
@@ -57,6 +65,15 @@
   <url>https://developer.st.com/st-pack-server/api/v1/pack/</url>
   <license>LICENSE.md</license>
   <releases>
+    <release date="2026-10-16" version="2.3.0">
+         LevelX Middleware release based on LevelX v6.5.2.
+         ## Main changes
+         * Release of LevelX SW Pack update:
+             * Migrate LevelX from version 6.5.1 to 6.5.2.
+             * Miscellaneous update of .config files.
+         ## Known Limitations
+         * Multi-instance (creating multiple interfaces) is not supported.
+    </release>
     <release date="2026-08-24" version="2.2.0">
          LevelX Middleware release based on LevelX v6.5.1.
          ## Main changes
@@ -183,13 +200,6 @@
         <command host="win">.config/gen_code.bat</command>
         <command host="linux">.config/gen_code.sh</command>
         <command host="mac">.config/gen_code.sh</command>
-        <!-- $S = Device Family Pack base folder -->
-        <argument>$S</argument>
-        <!-- D = Device (Dname/Dvariant as configured by environment) -->
-        <argument>$D</argument>
-        <!-- Project path and project name (as configured by environment) -->
-        <argument>$P</argument>
-        <argument>#P</argument>
         <!-- #name of the gpdsc template contained in this PACK and aligned with GPDSC name-->
         <argument>STMicroelectronics.levelx.gpdsc.hbs</argument>
         <!-- passing the generator name-->
@@ -204,7 +214,7 @@
     </generator>
   </generators>
   <components>
-    <component Cclass="File System" Cgroup="LevelX" Csub="NOR Flash Core" condition="Use NOR Flash Core" Cversion="6.5.1" maxInstances="1">
+    <component Cclass="File System" Cgroup="LevelX" Csub="NOR Flash Core" condition="Use NOR Flash Core" Cversion="6.5.2" maxInstances="1">
       <description>Component to support NOR flash</description>
       <files>
         <!-- levelX nor flash core common files -->
@@ -237,7 +247,7 @@
         <file category="include" name="ports/freertos/inc/" condition="levelx freertos condition"/>
       </files>
     </component>
-    <component Cclass="File System" Cgroup="LevelX" Csub="NAND Flash Core" condition="Use NAND Flash Core" Cversion="6.5.1" maxInstances="1">
+    <component Cclass="File System" Cgroup="LevelX" Csub="NAND Flash Core" condition="Use NAND Flash Core" Cversion="6.5.2" maxInstances="1">
       <description>Component to support NAND flash</description>
       <files>
         <!-- levelX nand flash core common files -->
@@ -426,7 +436,7 @@
       </files>
     </component>
     <!-- START: STMicroelectronics MW LevelX CODE GEN -->
-    <component generator="levelx_mx2codegen" Cclass="File System" Cgroup="STM32CubeMX2 Config" Csub="LevelX" Cversion="2.2.0" condition="LX Core condition">
+    <component generator="levelx_mx2codegen" Cclass="File System" Cgroup="STM32CubeMX2 Config" Csub="LevelX" Cversion="2.2.1" condition="LX Core condition">
       <description>STMicroelectronics: STM32Cube Configuration Code Generation for LevelX</description>
       <environments>
         <environment name="STM32Cube">

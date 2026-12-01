@@ -158,7 +158,7 @@ UINT stm32_lx_w25n01gvxx_nand_flash_dma_os_driver_initialize(LX_NAND_FLASH *nand
 static UINT stm32_lx_nand_flash_driver_pages_read(LX_NAND_FLASH *nand_flash, ULONG block, ULONG page,
                                                   UCHAR* main_buffer, UCHAR* spare_buffer, ULONG pages)
 {
-  UINT status;
+  UINT status = LX_SUCCESS;
   w25n01gvxx_obj_t *p_w25n01gvxx_obj;
 
   STM32_LX_NAND_FLASH_DRIVER_CONTEXT *nand_ctx = (STM32_LX_NAND_FLASH_DRIVER_CONTEXT *) nand_flash->lx_nand_flash_driver_info_ptr;
@@ -228,7 +228,7 @@ static UINT stm32_lx_nand_flash_driver_pages_read(LX_NAND_FLASH *nand_flash, ULO
 static UINT stm32_lx_nand_flash_driver_pages_write(LX_NAND_FLASH *nand_flash, ULONG block, ULONG page,
                                                    UCHAR* main_buffer, UCHAR* spare_buffer, ULONG pages)
 {
-  UINT status;
+  UINT status = LX_SUCCESS;
   w25n01gvxx_obj_t *p_w25n01gvxx_obj;
 
   /* initialize the LX_NAND_FLASH object with relevant data */
@@ -453,7 +453,7 @@ static UINT stm32_lx_nand_flash_driver_block_status_set(LX_NAND_FLASH *nand_flas
   */
 static UINT stm32_lx_nand_flash_driver_block_erase(LX_NAND_FLASH *nand_flash, ULONG block, ULONG erase_count)
 {
-  UINT status;
+  UINT status = LX_SUCCESS;
   w25n01gvxx_obj_t *p_w25n01gvxx_obj;
 
   /* initialize the LX_NAND_FLASH object with relevant data */
